@@ -1,95 +1,28 @@
-Please message me on my Discord id, `fast_fin_tech` to setup a meeting.
+# FastFinTech | Trading & Market Data Infrastructure
 
-# Services
+**Low-latency systems for trading teams, market-data providers, and exchanges.**
 
-- **Cloud applications**
+I’m Benjamin Boyle, a software engineer and founder of FastFinTech. I build the systems underneath trading and research: getting market data into an application, turning it into reliable state, and making that state recoverable when something fails. My current systems work is in Rust, backed by years of building trading platforms and services in C#/.NET.
 
-    Architect / build / modernize scalable cloud applications with [Azure](https://azure.microsoft.com/en-au) and [AWS](https://aws.amazon.com/)
+[FastFinTech.dev: research and partnerships](https://fastfintech.dev) · [YouTube: engineering walkthroughs](https://www.youtube.com/@fastfintech) · [Get in touch](https://fastfintech.dev/#contact)
 
-    Build scalable distributed applications with [Microsoft Orleans](https://learn.microsoft.com/en-us/dotnet/orleans/ "Orleans home page")
+## Start with the work
 
-    CI/CD and IAC with cloud-based actions, pipelines and infrastructure.
+- **[Rust Transaction Log: Episode 01](https://youtu.be/lE4KXO9QLMk)** — a new Rust build for high-throughput, event-sourced applications, inspired by work I first did for the FairTrading exchange backend. The recorded benchmark processed over **220 million records per minute** through the full write/read path with 500-byte payloads on local TCP loopback, including encoding, decoding, and validation. It did not measure disk persistence or replication. [Watch the full build](https://youtu.be/9O8Jupni7kU) for the design decisions and benchmark setup. The code for this build is not yet on GitHub.
+- **[Earlier Rust transaction log](https://github.com/FastFinTech/transaction_log)** — a separate public implementation with binary record I/O, indexed file appends, and parallel stream recovery. It is not the code shown in Episode 01.
+- **[FairTrading](https://fairtrading.tech/)** — futures trading and simulation work. I led prototype development for an exchange simulator and built the test harness first so we could check performance as the system evolved.
 
-    Container and container orchestration technology such as Docker and Kubernetes.
+## From market data to research
 
-    Write and test efficient high-speed code for your application hot-paths.
+[FastFinTech.dev](https://fastfintech.dev) covers the research side: what institutional options flow can tell us about market structure and volatility, and which hypotheses are worth testing. GitHub is where I show the engineering behind that work. I’m interested in the full path from feed ingestion to repeatable research, as well as the order and execution systems that have to behave correctly when a connection drops or a process restarts.
 
-- **Data feeds**
+## How I got here
 
-  Architect / build / modernize data feeds with extremely high throughput, redundancy, scaleability, seamless fail-over and intermittent connection handling.
+- **Systems engineering.** I started in aerospace avionics, building a satellite operations console and debugging ground and onboard software. I hold a first-class honours engineering degree in Aerospace Avionics with a Systems Engineering minor.
+- **Trader to builder.** I traded derivatives, futures, and FX, then wrote tools for the parts of the job where I could feel the friction: backtesting, order entry, and handling execution updates. That work led to Apex Investing.
+- **CTO, Apex Investing (2011–2019).** I led development of C# trading tools and backend services, including NinjaTrader integrations and a custom Nadex platform for the team’s order workflows.
+- **FairTrading and FastFinTech.** I returned to hands-on engineering with an exchange simulator prototype. Today my focus is on market-data pipelines, event-sourced systems, and tools that make trading research easier to test and reproduce.
 
-  My data feeds are faster and more efficient. Their public api surface and domain model makes your application code simpler.
-  
-  Deep knowledge of 'FIX protocol', 'SignalR', 'Lightstreamer', and many other messaging formats and data-streaming libraries.
+## Work with me
 
-- **API or complex dependency Wrappers**
-
-  Need to connect your application to a *horrible* api or use a complex, badly-engineered, legacy dependency? I build api/dependency wrappers that return domain-driven models producing state-change events that simplify your consuming code and make life easy for you.
-
-- **Trading platforms**
-
-  __*User Expererience*__ With 20 years experience as a trader and coder, I understand how a trader wants to operate their trading platform to make instrument selection, order entry/modification and position management extremely quick and easy.
-
-  __*Developer Experience*__ I architect trading platform code to make it easy to read, easy to maintain, and super fast as well. I understand market data and the position/order/execution domain models and requirements of a trading platform, particularly for a trader who needs to move fast and design active responses to executions and execution failures.
-
-  Indicator and trading strategy development. Backtesting. Particularly with [NinjaTrader 8](https://ninjatrader.com/) and with years of experience making backtests reflect realistic live market performance.
-
-  Familiarity with US and International Equity, Fixed Income and Commodity markets
-
-  Understanding of post-trade lifecycle
-  
-- **Domain-driven design with CQRS and EventSourcing**
-
-  I enjoy this style of application development, particularly when paired with Microsoft Orleans and [EventStore](https://www.eventstore.com/)
-
-# Education
- - B Eng (First Class Hons) Aerospace Avionics, minor in Systems Engineering
- - 20 years at the universities of Google, StackOverflow and Github, solving c# programming challenges and reading code written by people much smarter than me :)
-    
-# Career
-
-   - 2024:  **Chief Engineer, FairTradingTech**
-
-     I led the seed funding round and the prototype development of an exchange simulator for CME products. Since we know that our customers need scalability and reliability more than anything, we took the approach of building the test harness first, and performance testing every build. As a result, our prototype has spectacular performance in comparison to existing products without sacrificing any of the business requirements such as bank-like data and state control, immediately-persisted trading data and auditable change logs. I am now leading the first angel funding round via B2B customers, and the tech is ready for building the features we discover our users will need.
- 
-   - 2019 - 2023: **Adventure Dad**
-
-     I handed over day to day work at Apex Investing when my son was born to enjoy quality of life with family as a dad.
-
-  - 2011 - 2019: **CTO, [Apex Investing](https://apexinvesting.com/)**
-
-    The very short story of Apex is that we started by bringing our own trading systems to the market. Traders using our systems began to request that we perform research tasks that led to the creation of new and better tools, leading to creation of better trading strategies as we listened to and served our customers. After ten years of very intense work we had systems that practically eliminated the need for traders to make discretionary decisions (and corresponding mistakes). Then we provided funding for our traders, removing the last of the obstacles to their success. [Apex Trader Funding](https://apextraderfunding.com), only two years old, has paid out over USD 8 million to our traders in September 2023 alone and has paid out more to their traders than any other futures funded trading program in the industry, EVER.
-
-    My role as CTO had me overseeing the development of the trading systems software we used. This was C# code written mostly for NinjaTrader 7 and then NinjaTrader 8, plus our backend hosted systems supporting business activities and trading support data.
-
-    Apex went through a period of trading derivatives at [Nadex](https://nadex.com) and we built our own trading platform to meet our traders' exact needs for a much faster data feed and custom user interface with advanced order creation/handling
-
-  - 2002 - 2010: **Derivatives, Futures, and Forex trader**
-
-    Traded equities, equity options, futures, and forex using day trading / swing trading techniques.
-
-    Wrote software to facilitate backtesting, indicator and strategy creation and order entry using `C#` and NinjaTrader 6 and 7. Other traders began to buy software I had written, and this led to creation of Apex Investing in 2011.
-
-    Built a SAAS stock screener service using full-stack .Net web technology plus jQuery and licenced that for use for over ten years by [Wealth Mentors Pte Ltd](https://www.wealthcreationmentors.com/).
-
-    Built a replacement trading platform for [Tradency](https://www.tradency.com/) to facilitate my own trading activity with faster/more convenient order entry/modification features before they released their own `Mirror Trader` platform.
-
-  - 2000 - 2001: **Systems Engineer, Cooperative Research Center for Satellite Systems**
-
-    Built an Operations Control Console (OCC) for an experimental satellite using `Visual Basic 6`. It connected to satellite dish hardware at various ground stations over the internet.
-
-    Debugged software onboard the satellite and in the groundstation using `Ada`.
-  
-  - 2001 - 2001: **Systems Engineer, Australian National University**
-
-    Built a helicopter flight control system using ANSI C
-  
-  - 1996 - 2000: **Soldier, Australian Army**
-  
-  # Other interests / hobbies
-  - Sailing - my family likes to liveaboard our sailboat, having coastal adventures.
-  - Flying of all kinds, particularly unpowered - I like to compete in cross-country gliding competitiions.
-  - Adventure sports - kitesurfing, trekking, freediving, etc. This was for personal enjoyment, but now it's all about leading the children in the joys of life.
-  - Psychology, leadership, psycho-spiritual growth. I need to mature to be a better leader for people who depend on me, especially my family.
-  - Meditation and other mindfulness practises.
-  - Most importantly - being a dad and learning how to create the best possible outcomes for my children.
+I’m open to senior engineering roles and contracts with market-data providers, quant teams, and exchanges. If you’re building a feed, a replay or research pipeline, or an exchange backend, [get in touch](https://fastfintech.dev/#contact). You can also reach me on Discord as `fast_fin_tech`.
